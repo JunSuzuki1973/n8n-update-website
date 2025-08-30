@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n最新アップデート情報特集 - AI Agent Toolノード徹底解説</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --text-color: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--dark-color);
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: var(--light-color);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .nav-tabs li {
+            margin-right: 10px;
+        }
+        
+        .nav-tabs a {
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs a:hover,
+        .nav-tabs a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 n8n最新アップデート情報特集</h1>
+            <p class="subtitle">AI Agent Toolノードの革新的機能と活用方法を徹底解説</p>
+            <p>最終更新: 2025年8月30日</p>
+        </header>
+
+        <div class="section">
+            <h2>📋 目次</h2>
+            <ul class="nav-tabs">
+                <li><a href="#overview">概要</a></li>
+                <li><a href="#ai-agent">AI Agent Tool</a></li>
+                <li><a href="#new-features">新機能</a></li>
+                <li><a href="#tutorial">チュートリアル</a></li>
+                <li><a href="#resources">リソース</a></li>
+            </ul>
+        </div>
+
+        <div id="overview" class="section">
+            <h2>🌟 最新アップデート概要</h2>
+            <p>n8n v1.62.1で実装された<span class="highlight">「Nodes as Tools」</span>機能は、ワークフロー自動化の新たな可能性を開きました。</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🎯 主要な改善点</h3>
+                    <ul>
+                        <li>AIエージェントが直接ノードをツールとして使用可能</li>
+                        <li>複数AIエージェントの協調動作サポート</li>
+                        <li>エディターUIの大幅な改善</li>
+                        <li>新規ノードとクレデンシャルの追加</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>⚡ パフォーマンス向上</h3>
+                    <ul>
+                        <li>ワークフロー実行速度の最適化</li>
+                        <li>メモリ使用量の削減</li>
+                        <li>大規模データ処理の改善</li>
+                        <li>エラーハンドリングの強化</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="ai-agent" class="section">
+            <h2>🤖 AI Agent Toolノード 徹底解説</h2>
+            <p>AI Agent Toolノードは、n8nの最も革新的な機能の一つです。これにより、AIエージェントが他のノードを直接ツールとして使用できるようになりました。</p>
+            
+            <h3>🔧 主な特徴</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>ツール連携</h4>
+                    <p>あらゆるn8nノードをAIエージェントのツールとして接続可能</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>マルチエージェント</h4>
+                    <p>複数の専門エージェントを統合して複雑なタスクを処理</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>自律動作</h4>
+                    <p>エージェントが状況に応じて適切なツールを自動選択</p>
+                </div>
+            </div>
+
+            <h3>🎮 基本的な使用方法</h3>
+            <div class="code-block">
+// AI Agent Toolノードの設定例
+{
+    "agentType": "supervisor",
+    "tools": ["web-search", "data-processing", "api-call"],
+    "maxIterations": 10,
+    "temperature": 0.7
+}
+            </div>
+        </div>
+
+        <div id="new-features" class="section">
+            <h2>🆕 新しく実装されたノード</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔍 Local File Trigger Node</h4>
+                    <p>ローカルファイルの変更を検出してワークフローをトリガー</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📝 n8n Form Trigger Node</h4>
+                    <p>フォーム入力の一貫性を保証する改良版フォームトリガー</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🤖 AI Transform Node</h4>
+                    <p>データの変換と加工をAIで自動化</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🌐 AI App Tools</h4>
+                    <p>外部AIアプリケーションとの連携を強化</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tutorial" class="section">
+            <h2>🎓 実践チュートリアル</h2>
+            
+            <h3>1. 基本的なAI Agentの設定</h3>
+            <div class="code-block">
+// 基本的なAI Agent設定
+const agentConfig = {
+    name: "CustomerServiceAgent",
+    description: "顧客問い合わせ対応エージェント",
+    tools: [
+        "database-query",
+        "email-sender", 
+        "knowledge-base-search"
+    ],
+    model: "gpt-4",
+    temperature: 0.3
+};
+            </div>
+
+            <h3>2. マルチエージェントシステムの構築</h3>
+            <div class="code-block">
+// マルチエージェントシステム例
+const multiAgentSystem = {
+    supervisor: {
+        agentType: "supervisor",
+        tools: ["delegate-to-specialist"]
+    },
+    specialists: [
+        {
+            name: "DataAnalyst",
+            tools: ["data-processing", "chart-generation"]
+        },
+        {
+            name: "APIIntegrator", 
+            tools: ["api-call", "webhook"]
+        }
+    ]
+};
+            </div>
+        </div>
+
+        <div id="resources" class="section">
+            <h2>📚 参考リソース</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📖 公式ドキュメント</h4>
+                    <p><a href="https://docs.n8n.io/release-notes/" target="_blank">n8n Release Notes</a></p>
+                    <p><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/" target="_blank">AI Agent Node Docs</a></p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🎥 チュートリアル動画</h4>
+                    <p>YouTube公式チャンネル</p>
+                    <p>コミュニティチュートリアル</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>💬 コミュニティ</h4>
+                    <p><a href="https://community.n8n.io" target="_blank">n8n Community Forum</a></p>
+                    <p>Discordサーバー</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🐙 GitHub</h4>
+                    <p><a href="https://github.com/n8n-io/n8n/releases" target="_blank">n8n Releases</a></p>
+                    <p>ソースコードとIssueトラッカー</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 n8n最新アップデート情報特集 | 作成: AIアシスタント</p>
+            <p>このコンテンツはn8nの公式ドキュメントとコミュニティ情報を参考に作成されています</p>
+        </footer>
+    </div>
+
+    <script>
+        // スムーズスクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // アクティブなナビゲーションのハイライト
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-tabs a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
